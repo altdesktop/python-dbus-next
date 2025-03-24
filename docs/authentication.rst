@@ -6,4 +6,4 @@ Classes for the DBus `authentication protocol <https://dbus.freedesktop.org/doc/
 .. autoclass:: dbus_next.auth.Authenticator
 
 .. autoclass:: dbus_next.auth.AuthExternal
-.. autoclass:: dbus_next.auth.AuthAnnonymous
+.. autoclass:: dbus_next.auth.AuthAnonymous
