@@ -1,6 +1,7 @@
 from dbus_next.aio import MessageBus
 from dbus_next import Message, MessageType, MessageFlag
 
+import asyncio
 import pytest
 
 
@@ -101,7 +102,8 @@ async def test_sending_messages_between_buses():
 
 
 @pytest.mark.asyncio
-async def test_sending_signals_between_buses(event_loop):
+async def test_sending_signals_between_buses():
+    event_loop = asyncio.get_running_loop()
     bus1 = await MessageBus().connect()
     bus2 = await MessageBus().connect()
 
