@@ -1,15 +1,17 @@
 from dbus_next.aio import MessageBus
 from dbus_next import Message
 
+import asyncio
 import os
 import pytest
 import functools
 
 
 @pytest.mark.asyncio
-async def test_bus_disconnect_before_reply(event_loop):
+async def test_bus_disconnect_before_reply():
     '''In this test, the bus disconnects before the reply comes in. Make sure
     the caller receives a reply with the error instead of hanging.'''
+    event_loop = asyncio.get_running_loop()
     bus = MessageBus()
     assert not bus.connected
     await bus.connect()
@@ -32,7 +34,8 @@ async def test_bus_disconnect_before_reply(event_loop):
 
 
 @pytest.mark.asyncio
-async def test_unexpected_disconnect(event_loop):
+async def test_unexpected_disconnect():
+    event_loop = asyncio.get_running_loop()
     bus = MessageBus()
     assert not bus.connected
     await bus.connect()

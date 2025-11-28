@@ -5,6 +5,7 @@ from dbus_next.aio import MessageBus
 from dbus_next import Message, MessageType
 import os
 
+import asyncio
 import pytest
 
 
@@ -112,7 +113,8 @@ async def test_sending_file_descriptor_low_level():
 
 
 @pytest.mark.asyncio
-async def test_high_level_service_fd_passing(event_loop):
+async def test_high_level_service_fd_passing():
+    event_loop = asyncio.get_running_loop()
     bus1 = await MessageBus(negotiate_unix_fd=True).connect()
     bus2 = await MessageBus(negotiate_unix_fd=True).connect()
 
@@ -212,7 +214,8 @@ async def test_high_level_service_fd_passing(event_loop):
 
 
 @pytest.mark.asyncio
-async def test_sending_file_descriptor_with_proxy(event_loop):
+async def test_sending_file_descriptor_with_proxy():
+    event_loop = asyncio.get_running_loop()
     name = 'dbus.next.test.service'
     path = '/test/path'
     interface_name = 'test.interface'
